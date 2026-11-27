@@ -1,0 +1,90 @@
+# Accuracy Evaluation – Group 2 Presentation Summary
+
+## Research Topic
+
+**Accuracy Evaluation** – measuring the proportion of correct predictions made by a model (e.g., an LLM).
+
+## What is Accuracy?
+
+Accuracy measures the percentage of predictions that are perfectly correct. It is:
+
+- Ideal for strict classification tasks
+- Mathematically simple
+- Answers the question: _"Out of all answers the LLM gave, how many were perfectly correct?"_
+
+## Formula
+
+$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{All predictions}} = \frac{TP + TN}{TP + TN + FP + FN}$
+
+Where TP = True Positive, TN = True Negative, FP = False Positive, FN = False Negative.
+
+**Example:** 90 correct out of 100 questions → Accuracy = 90%
+
+## Practical Examples
+
+### Sentiment Analysis
+
+| Review                             | True Label | Model Guess | Result  |
+| ---------------------------------- | ---------- | ----------- | ------- |
+| "Best movie I've seen all year!"   | Positive   | Positive    | Correct |
+| "Boring plot and terrible acting." | Negative   | Negative    | Correct |
+| "I fell asleep after ten minutes." | Negative   | Negative    | Correct |
+| "Not bad, actually pretty fun."    | Positive   | Negative    | Wrong   |
+
+**Score: 3/4 = 75%** (beats 50% random baseline)
+
+### Multiple Choice
+
+| Question                  | True Answer | Model Guess | Result  |
+| ------------------------- | ----------- | ----------- | ------- |
+| Capital of France?        | B (Paris)   | B (Paris)   | Correct |
+| Chemical symbol for gold? | A (Au)      | A (Au)      | Correct |
+| Author of 1984?           | D (Orwell)  | C (Huxley)  | Wrong   |
+| Largest planet?           | C (Jupiter) | C (Jupiter) | Correct |
+
+**Score: 3/4 = 75%** (beats 25% random baseline)
+
+## Python Implementation
+
+Two approaches shown:
+
+1. **Manual function** – loops through predictions and counts matches, returns `correct / total`
+2. **scikit-learn** – `accuracy_score(y_true, y_pred)` from `sklearn.metrics`
+
+Example: refs = ["Positive", "Negative", "Positive"], preds = ["Positive", "Positive", "Positive"] → **66.6%**
+
+## Experiment: Gemini 1.5 vs Llama 3
+
+Five movie reviews tested against two models:
+
+| Review             | Actual   | Gemini 1.5 | Llama 3   |
+| ------------------ | -------- | ---------- | --------- |
+| "Loved it!"        | Positive | Correct    | Correct   |
+| "Terrible acting." | Negative | Correct    | Correct   |
+| "It was okay."     | Positive | Correct    | Incorrect |
+| "A masterpiece."   | Positive | Correct    | Correct   |
+| "Boring plot."     | Negative | Incorrect  | Correct   |
+
+**Final Score: Gemini = 80% (4/5), Llama 3 = 80% (4/5)** – a tie.
+
+## Advantages & Limitations
+
+**Strengths:**
+
+- Very intuitive and easy to understand
+- Simple mathematical formula to implement
+
+**Limitations:**
+
+- Can be misleading with imbalanced datasets
+- Does not reveal the type of mistakes (false positives vs. false negatives)
+
+## Conclusion
+
+- **When to use:** Balanced datasets (equal positive/negative examples)
+- **Why to use:** Fast, high-level snapshot of overall correctness
+- **Best applications:** Binary classification (Yes/No), multiple-choice QA, balanced text classification
+
+## Group Members
+
+DIN Reaksa, Ngen Tina, KHAY LINA, Mon Sreylin, Yong Lyhor, PHAL MENGHAK, KEM Sreyoun
